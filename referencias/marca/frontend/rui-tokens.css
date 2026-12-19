@@ -1,0 +1,73 @@
+/* Rui — tokens de referência. Não aplicados à PWA. */
+@font-face {
+  font-family: "Outfit";
+  src: url("../fontes/Outfit-Variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("../fontes/ChakraPetch-Medium.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+:root {
+  --rui-grafite: #414743;
+  --rui-salvia: #A1ADA5;
+  --rui-lavanda: #C4B0EA;
+  --rui-marfim: #F2F1ED;
+  --rui-chumbo: #202522;
+  --rui-rubi: #B84C64;
+  --rui-turquesa: #6BAEAA;
+  --rui-font-ui: "Outfit", sans-serif;
+  --rui-font-logo: "Chakra Petch", sans-serif;
+  --rui-font-logo-weight: 500;
+  --rui-weight-regular: 400;
+  --rui-weight-medium: 500;
+  --rui-weight-semibold: 600;
+  --rui-size-saldo: 36px;
+  --rui-size-pagina: 24px;
+  --rui-size-secao: 20px;
+  --rui-size-subtitulo: 16px;
+  --rui-size-texto: 14px;
+  --rui-size-auxiliar: 12px;
+  --rui-line-height-title: 1.25;
+  --rui-line-height-body: 1.5;
+  --rui-icon-small: 16px;
+  --rui-icon-action: 20px;
+  --rui-icon-nav: 24px;
+  --rui-icon-bg: 32px;
+  --rui-icon-bg-radius: 6px;
+  --rui-touch-target: 44px;
+  --rui-logo-min-width: 120px;
+  --rui-logo-preferred-width: 160px;
+  --rui-symbol-min-height: 40px;
+  --rui-symbol-preferred-height: 64px;
+  --rui-wordmark-min-width: 64px;
+  --rui-wordmark-preferred-width: 96px;
+  --rui-positive: var(--rui-turquesa);
+  --rui-negative: var(--rui-rubi);
+  --rui-neutral: var(--rui-salvia);
+  --rui-selection: var(--rui-lavanda);
+}
+[data-rui-theme="light"] {
+  --rui-bg: var(--rui-marfim);
+  --rui-text: var(--rui-chumbo);
+  --rui-text-secondary: var(--rui-grafite);
+  --rui-divider: var(--rui-salvia);
+}
+[data-rui-theme="dark"] {
+  --rui-bg: var(--rui-chumbo);
+  --rui-surface: var(--rui-grafite);
+  --rui-text: var(--rui-marfim);
+  /* Sálvia como texto secundário apenas sobre Chumbo, não sobre Grafite. */
+  --rui-text-secondary: var(--rui-salvia);
+}
+.rui-valor {
+  font-variant-numeric: tabular-nums;
+}
+/* Não redigitar o lettering: usar os SVGs de marca.
+   Margem de segurança = altura do losango, incluindo base C2.
+   Usar os ícones nativos do Carbon, sem redesenhar/forçar espessuras. */

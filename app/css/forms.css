@@ -1,0 +1,397 @@
+/* A tela inteira rola. As margens automáticas centralizam o painel quando há espaço. */
+dialog {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: max(16px, env(safe-area-inset-top)) max(3vw, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(3vw, env(safe-area-inset-left));
+  overflow: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog > .panel {
+  flex: none;
+  margin: auto;
+  width: min(100%, 480px);
+  padding: 20px;
+}
+dialog::backdrop {
+  background: #20252280;
+  backdrop-filter: blur(3px);
+}
+/* O diálogo fecha imediatamente. A camada superior fica visível só durante a saída. */
+@media (prefers-reduced-motion: no-preference) {
+  dialog,
+  dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity 150ms ease-out,
+      display 150ms allow-discrete,
+      overlay 150ms allow-discrete;
+  }
+  dialog > .panel {
+    transform: translateY(6px) scale(0.99);
+    transition: transform 150ms ease-out;
+  }
+  dialog:not([open]),
+  dialog:not([open])::backdrop {
+    pointer-events: none;
+  }
+  dialog[open],
+  dialog[open]::backdrop {
+    opacity: 1;
+    transition-duration: 180ms;
+  }
+  dialog[open] > .panel {
+    transform: none;
+    transition-duration: 180ms;
+  }
+  @starting-style {
+    dialog[open],
+    dialog[open]::backdrop {
+      opacity: 0;
+    }
+    dialog[open] > .panel {
+      transform: translateY(6px) scale(0.99);
+    }
+  }
+}
+/* Transfere a reserva da barra para o conteúdo, sem duplicá-la na janela. */
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+.dialoghead {
+  margin-bottom: 12px;
+}
+dialog label,
+.icon-label {
+  display: grid;
+  gap: 5px;
+  margin: 12px 0;
+  font-weight: 500;
+  grid-template-columns: minmax(0, 1fr);
+}
+dialog input:not([type='month'], [type='file'], [type='hidden']),
+.access-field input,
+dialog select,
+.report-month-control,
+.dialog-month-control {
+  --stroke: var(--divider);
+  width: 100%;
+  background-color: var(--bg);
+  border: 1px solid var(--stroke);
+  padding: 10px;
+  font-size: 16px;
+  min-height: 46px;
+  min-width: 0;
+  font-weight: 400;
+  line-height: 1.4;
+}
+dialog input:not([type='month'], [type='file']):focus,
+.access-field input:focus,
+dialog select:focus,
+.report-month-control:focus-within,
+.dialog-month-control:focus-within {
+  --stroke: var(--focus);
+  --weight: 2px;
+  box-shadow: inset 0 0 0 1px var(--stroke);
+}
+dialog input[type='date'] {
+  appearance: none;
+  -webkit-appearance: none;
+}
+.report-month-control,
+.dialog-month-control {
+  position: relative;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.report-month-control input,
+.dialog-month-control input {
+  appearance: none;
+  -webkit-appearance: none;
+  font-size: 16px;
+}
+.dialoghead .icon {
+  margin-right: -7px;
+}
+dialog p,
+.pagehead p,
+.page-note,
+#reportPeriod,
+.largest p {
+  color: var(--muted);
+}
+dialog p + p {
+  margin-top: 8px;
+}
+.operation-status:empty {
+  display: none;
+}
+dialog .primary,
+.filebutton,
+dialog .danger,
+dialog .small {
+  width: 100%;
+  margin: 12px 0 0;
+  padding: 10px;
+}
+dialog .primary {
+  background: var(--button);
+  color: var(--rui-chumbo);
+}
+dialog .danger {
+  background: color-mix(in srgb, var(--rui-rubi) 24%, transparent);
+}
+.filebutton {
+  display: flex;
+  background: var(--soft);
+  margin-bottom: 16px;
+}
+#entryForm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+}
+#entryForm > * {
+  grid-column: 1/-1;
+}
+#entryForm label {
+  margin: 6px 0;
+}
+#entryForm .half,
+#entryForm:has(#endLabel:not([hidden])) #startLabel,
+#entryForm #endLabel {
+  grid-column: auto;
+}
+#entryForm select {
+  text-overflow: ellipsis;
+}
+#categoriesPage,
+#reportPage {
+  max-width: 760px;
+  margin: auto;
+}
+.pagehead {
+  margin: 12px 0 20px;
+}
+.pagehead h2 {
+  font-size: 24px;
+  font-weight: 600;
+}
+.page-note {
+  padding: 16px 2px;
+}
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--soft);
+  padding: 4px;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+.segmented button[aria-pressed='true'] {
+  background: var(--selection);
+  color: var(--rui-chumbo);
+}
+.category-panel h2 {
+  margin-bottom: 12px;
+}
+.category-row,
+.report-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.category-row {
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+  min-height: 60px;
+}
+.category-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.category-row > .vector-icon {
+  margin-right: 12px;
+}
+.icon-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 5px;
+  max-height: min(30dvh, 260px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  align-content: start;
+  padding: 3px;
+  position: relative;
+  scrollbar-width: thin;
+  margin-top: 8px;
+}
+.picker-icon {
+  min-width: 0;
+}
+.picker-icon[aria-pressed='true'] {
+  background: var(--selection);
+  color: var(--rui-chumbo);
+}
+.report-results {
+  display: grid;
+  align-items: start;
+  gap: 16px;
+  margin-top: 16px;
+}
+.report-dates {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+.report-dates label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+}
+@media (min-width: 960px) {
+  #reportPage {
+    max-width: 1160px;
+  }
+  .report-results,
+  .filters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    gap: var(--space);
+  }
+  .filters {
+    display: grid;
+    align-items: center;
+  }
+  .filters .segmented {
+    margin-bottom: 0;
+  }
+  .report-dates label {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+  }
+  #reportError {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+}
+.eyebrow {
+  font-size: 14px;
+  font-weight: 500;
+}
+#reportChart:not(:empty) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6%;
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 16px;
+}
+.donut {
+  width: min(49%, 210px);
+  height: auto;
+  flex-shrink: 0;
+}
+.donut polygon {
+  stroke: color-mix(in srgb, var(--surface) 52%, var(--text));
+  stroke-width: 1.8;
+  stroke-linejoin: bevel;
+  paint-order: stroke fill;
+}
+.largest-name::before,
+.report-row .group-name::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin: 0 8px 1px 2px;
+  transform: rotate(45deg);
+  background: var(--slice);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 30%, transparent);
+}
+.donut-count {
+  fill: var(--text);
+  font-size: 32px;
+  font-weight: 600;
+}
+.donut-caption {
+  fill: var(--text);
+  font-size: 15px;
+}
+.largest {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.largest-name {
+  font-size: 18px;
+}
+.largest-percent {
+  font-size: 24px;
+}
+.report-row {
+  padding: 15px 0 4px;
+}
+.report-track {
+  height: 5px;
+  border-radius: 8px;
+  background: var(--soft);
+  overflow: hidden;
+  margin-top: 8px;
+}
+.report-track span {
+  display: block;
+  height: 100%;
+  background: var(--slice);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 20%, transparent);
+  border-radius: 8px;
+}
+@media (max-width: 480px) {
+  .report-month-control,
+  .dialog-month-control {
+    padding: 6px;
+    font-size: 14px;
+  }
+  .category-row {
+    gap: 6px;
+  }
+  dialog > .panel {
+    padding: 16px;
+  }
+}
+@media (max-width: 360px) {
+  .report-dates {
+    grid-auto-flow: row;
+  }
+  #entryForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,328 @@
+body.access-mode::after {
+  bottom: 0;
+}
+#accessPage {
+  --accent: var(--rui-lavanda);
+  --corner-color: var(--rui-rubi);
+  --corner-opacity: 0.18;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: max(12px, env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right))
+    max(32px, env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
+}
+#accessPage:not(.signup) {
+  --pattern-fade: linear-gradient(to bottom, black, #000e 30%, #0008 62%, #0002 88%, transparent);
+}
+#accessPage.signup {
+  --accent: var(--rui-turquesa);
+  --corner-color: var(--rui-turquesa);
+  --corner-opacity: 0.15;
+}
+#accessPage.welcome {
+  --accent: var(--rui-lavanda);
+  --corner-color: var(--rui-lavanda);
+  --corner-opacity: 0.18;
+}
+.access-wrap {
+  width: min(100%, 900px);
+  min-width: 0;
+  view-transition-name: access;
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(root),
+  ::view-transition-group(access) {
+    animation-duration: 200ms;
+  }
+  ::view-transition-new(access):only-child {
+    animation: access-in 180ms ease-out both;
+  }
+  ::view-transition-old(access):only-child {
+    animation: access-in 150ms ease-in reverse both;
+  }
+}
+@keyframes access-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+#accessBack {
+  margin: 0 0 10px -8px;
+  padding-inline: 8px 12px;
+}
+.access-panel {
+  display: grid;
+  grid-template-columns: 46% minmax(0, 1fr);
+  padding: 0;
+}
+.access-brand {
+  --inset: clamp(28px, 4vw, 46px);
+  --logo-width: 160px;
+  position: relative;
+  isolation: isolate;
+  /* Deixa visível a borda diagonal do painel sob o fundo Chumbo. */
+  clip-path: polygon(var(--outer-cut) -1px, 100% -1px, 100% 100%, -1px 100%, -1px var(--outer-cut));
+  display: flex;
+  flex-direction: column;
+  padding-block: var(--inset);
+  gap: 26px;
+  color: var(--rui-marfim);
+  background-color: var(--rui-chumbo);
+  min-height: 472px;
+}
+/* O mesmo losango da página define a geometria das duas pontas. */
+.access-brand::before,
+.access-brand::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0 0 auto;
+  height: min(42%, 18vw, 195px);
+  background-color: var(--corner-color);
+  opacity: var(--corner-opacity);
+  --corner-mask: var(--page-pattern) right bottom / auto 135% no-repeat, var(--pattern-fade);
+  -webkit-mask: var(--corner-mask);
+  -webkit-mask-composite: source-in;
+  mask: var(--corner-mask);
+  mask-composite: intersect;
+}
+.access-brand::after {
+  inset: auto 0 0;
+  transform: rotate(180deg);
+}
+@media (prefers-contrast: more), (forced-colors: active) {
+  .access-brand::before,
+  .access-brand::after {
+    display: none;
+  }
+}
+.access-logo {
+  display: block;
+  width: var(--logo-width);
+  margin-left: var(--inset);
+}
+.access-brand p {
+  margin: auto var(--inset);
+  font-size: clamp(24px, 3.1vw, 31px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.access-brand span {
+  display: block;
+  color: var(--accent);
+}
+#accessPose {
+  align-self: center;
+  width: 44%;
+  aspect-ratio: 420 / 390;
+  height: auto;
+  object-fit: contain;
+}
+.signup #accessPose {
+  width: 50%;
+  aspect-ratio: 442 / 388;
+  filter: url(#bola-turquesa);
+}
+.welcome .access-brand p {
+  display: none;
+}
+.welcome #accessPose {
+  width: 72%;
+  aspect-ratio: 442 / 394;
+  margin: auto 0;
+}
+.welcome-content h1 {
+  font-size: clamp(29px, 3.6vw, 42px);
+  font-weight: 600;
+  line-height: 1.13;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  outline: none;
+}
+.welcome-intro {
+  color: var(--muted);
+  margin-top: 14px;
+  font-size: 15px;
+}
+.welcome-benefits {
+  list-style: none;
+  margin: 24px 0;
+  padding: 0;
+}
+.welcome-benefits li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+.welcome-benefits li .vector-icon {
+  color: var(--rui-turquesa);
+}
+.welcome-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.welcome-actions button {
+  min-height: 48px;
+  padding-inline: 10px;
+  font-size: 15px;
+}
+.welcome-note,
+#welcomeStatus {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 12px;
+}
+#welcomeStatus:empty {
+  display: none;
+}
+.access-content {
+  align-self: center;
+  min-width: 0;
+  padding: clamp(28px, 4vw, 48px);
+}
+#accessTitle {
+  font-size: var(--rui-size-pagina);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  outline: none;
+}
+#accessHint,
+.access-switch {
+  color: var(--muted);
+}
+#accessHint {
+  margin-top: 5px;
+}
+#accessForm {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+.access-field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.access-field label {
+  font-weight: 500;
+}
+.access-field input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.access-field input[aria-invalid] {
+  --stroke: var(--rui-rubi);
+}
+.password-field {
+  position: relative;
+}
+.password-field input {
+  padding-right: 48px;
+}
+.password-field button {
+  position: absolute;
+  inset: 1px 1px 1px auto;
+}
+.password-field button[aria-pressed='true'] {
+  background: var(--purple-soft);
+}
+#accessError {
+  margin: 0;
+}
+#accessSubmit {
+  flex-direction: row-reverse;
+  gap: 8px;
+  min-height: 48px;
+  margin-top: 6px;
+  font-size: 16px;
+}
+#accessStatus:empty {
+  display: none;
+}
+#accessStatus {
+  border-left: 3px solid var(--rui-turquesa);
+  padding-left: 10px;
+}
+.access-switch {
+  text-align: center;
+  margin: 12px 0 -10px;
+}
+#accessLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--rui-touch-target);
+  padding-inline: 4px;
+  color: var(--text);
+  font-weight: 500;
+  text-underline-offset: 4px;
+}
+#accessLink:focus-visible {
+  outline: 2px solid var(--focus);
+}
+@media (max-width: 760px) {
+  .access-wrap {
+    max-width: 460px;
+  }
+  #accessBack {
+    margin-bottom: 4px;
+  }
+  .access-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .access-brand {
+    --inset: clamp(18px, 6vw, 28px);
+    --logo-width: 132px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 104px;
+    padding: 12px var(--inset) 12px 0;
+  }
+  .access-brand::before,
+  .access-brand::after {
+    height: 84%;
+  }
+  #accessPose,
+  .signup #accessPose {
+    width: min(28%, 88px);
+  }
+  .welcome .access-brand {
+    min-height: 144px;
+  }
+  .welcome #accessPose {
+    width: min(43%, 156px);
+    margin: 0;
+  }
+  .welcome-benefits {
+    margin-block: 18px;
+  }
+  .access-brand p {
+    display: none;
+  }
+  .access-content {
+    padding: 24px clamp(16px, 6vw, 30px);
+  }
+  #accessForm {
+    gap: 12px;
+    margin-top: 18px;
+  }
+}
+@media (max-width: 375px) {
+  .welcome-actions {
+    grid-template-columns: 1fr;
+  }
+}

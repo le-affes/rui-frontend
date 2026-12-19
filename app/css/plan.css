@@ -1,0 +1,500 @@
+/* Cada elemento ocupa sua própria coluna. A arte não passa por trás do Rui. */
+.hero {
+  --pattern: url(../assets/turquesa_noturna_A_facetas.svg);
+  --hero-height: clamp(138px, 12vw, 164px);
+  --pose-size: clamp(86px, 9vw, 124px);
+  --art-gap: clamp(16px, 2vw, 32px);
+  /* As facetas ocupam os últimos 95 de 240 px no SVG de 140 px de altura. */
+  --art-width: calc(var(--hero-height) * 95 / 140 + var(--art-gap));
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 2fr) var(--pose-size) var(--art-width);
+  align-items: center;
+  min-height: var(--hero-height);
+  overflow: hidden;
+  --edge: #a1ada552;
+  --cut: clamp(18px, 2.25vw, 32px);
+  background-color: var(--rui-chumbo);
+  color: var(--rui-marfim);
+}
+.hero-pattern {
+  align-self: stretch;
+  margin-left: var(--art-gap);
+  background: var(--pattern) right center/auto 100% no-repeat;
+}
+.neutral .hero {
+  --pattern: url(../assets/lavanda_noturna_A_facetas.svg);
+}
+.deficit .hero {
+  --pattern: url(../assets/rubi_noturno_A_facetas.svg);
+}
+#pose {
+  display: block;
+  object-fit: contain;
+  width: 100%;
+  height: var(--pose-size);
+}
+#pose[src$="Rui_pose_11.png"] {
+  filter: url(#bandana-turquesa);
+}
+.available {
+  padding: 20px 12px;
+  text-align: center;
+}
+.hero h2 {
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.balance,
+.tile strong,
+.value,
+.group-total,
+.report-total,
+#weeklyHero {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.balance,
+.report-total {
+  font-size: var(--rui-size-saldo);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+  margin: 6px 0;
+}
+.balance {
+  font-size: clamp(24px, 2.8vw, 36px);
+}
+#weeklyHero {
+  color: var(--rui-marfim);
+}
+.totals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-right: var(--art-gap);
+  text-align: center;
+}
+.tile {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  padding: 8px;
+  border-left: 1px solid #a1ada55e;
+}
+.tile h3,
+.time-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tile h3 {
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 400;
+}
+.tile.income svg,
+.income .empty svg {
+  color: var(--rui-turquesa);
+}
+.tile.expense svg,
+.expense .empty svg {
+  color: var(--rui-rubi);
+}
+.tile strong {
+  display: block;
+  font-size: clamp(18px, 2vw, 26px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.long-amount .balance {
+  font-size: clamp(21px, 2.55vw, 36px);
+}
+.long-amount .tile strong {
+  font-size: clamp(16px, 1.85vw, 25px);
+}
+.extra-long-amount .balance {
+  font-size: clamp(17px, 2vw, 28px);
+}
+.extra-long-amount .tile strong {
+  font-size: clamp(14px, 1.5vw, 22px);
+}
+.columns {
+  display: grid;
+  align-items: start;
+  margin-top: var(--space);
+  gap: var(--space);
+  grid-template-columns: 3fr 4fr 3fr;
+  grid-template-areas: 'income expense weekly';
+}
+.columns > .weekly {
+  grid-area: weekly;
+}
+.columns > .income {
+  grid-area: income;
+}
+.columns > .expense {
+  grid-area: expense;
+}
+.panelhead,
+.week-heading,
+.group-head,
+.line,
+.pagehead,
+.dialoghead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.panelhead {
+  margin-bottom: 14px;
+}
+.group-head,
+.line {
+  background: none;
+  text-align: left;
+  width: 100%;
+}
+.category-group,
+.empty,
+.week {
+  border-top: 1px solid var(--line);
+}
+.group-head {
+  padding: 12px 0;
+  min-height: 64px;
+  gap: 9px;
+}
+.category-symbol,
+.report-symbol {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  --control-cut: 6px;
+  background: var(--soft);
+  color: var(--text);
+}
+.income .category-symbol {
+  background: var(--green-soft);
+}
+.expense .category-symbol,
+.report-symbol {
+  background: var(--rui-rubi);
+  color: var(--rui-marfim);
+}
+.group-desc,
+.line .desc {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.group-name,
+.name {
+  font-size: 14px;
+  font-weight: 500;
+}
+.group-note,
+.sub,
+.time-note,
+#periodLabel {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.group-total,
+.value {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-align: right;
+  max-width: 54%;
+  line-height: 1.3;
+}
+.group-arrow,
+.value svg,
+.time-note svg,
+.report-line svg {
+  width: 16px;
+  height: 16px;
+}
+.group-head[aria-expanded='true'] .group-arrow {
+  transform: rotate(180deg);
+}
+.completed .group-name,
+.is-paid .name {
+  color: var(--muted);
+  text-decoration: line-through;
+  opacity: 0.93;
+}
+.entry-row {
+  gap: 0;
+}
+.entry-row + .entry-row {
+  border-top: 1px solid var(--line);
+}
+.entry-row .line {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+}
+.paid-toggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  min-height: 44px;
+  margin-left: -5px;
+  cursor: pointer;
+}
+.paid-toggle input {
+  --control-cut: 4px;
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border: 0;
+  background-color: var(--rui-chumbo);
+  margin: 0;
+  cursor: pointer;
+}
+.paid-toggle input:not(:checked) {
+  background-image: none;
+}
+.paid-toggle input:checked {
+  background-color: #fff;
+}
+@media (prefers-color-scheme: light) {
+  .paid-toggle input:checked {
+    --stroke: var(--rui-salvia);
+    border: 1px solid var(--stroke);
+  }
+}
+.paid-toggle input:checked::before {
+  content: '';
+  width: 5px;
+  height: 10px;
+  border: solid #000;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+.paid-toggle:has(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: -6px;
+}
+@media (forced-colors: active) {
+  .paid-toggle input {
+    border: 1px solid CanvasText;
+  }
+  .paid-toggle input:checked::before {
+    border-color: CanvasText;
+  }
+}
+.entry-row .value {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.is-paid .value {
+  color: var(--muted);
+}
+.empty {
+  padding: 32px 0 24px;
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+.empty svg {
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+}
+.empty p {
+  margin: 0;
+}
+#periodLabel {
+  margin: 1px 0 0;
+}
+.week {
+  padding: 10px 0;
+}
+.week-heading {
+  margin-bottom: 1px;
+}
+.current-week-label {
+  display: inline-block;
+  background: var(--selection);
+  color: var(--rui-chumbo);
+  border-radius: 6px;
+  margin-left: 8px;
+  padding: 2px 7px;
+  font-size: 12px;
+  vertical-align: 1px;
+}
+progress {
+  display: block;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  width: 100%;
+  height: 5px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 6px;
+  background: var(--track);
+  color: var(--button);
+}
+progress::-webkit-progress-bar {
+  background: transparent;
+}
+progress::-webkit-progress-value {
+  background: var(--button);
+  border-radius: 8px;
+}
+progress::-moz-progress-bar {
+  background: var(--button);
+  border-radius: 8px;
+}
+.time-note {
+  display: flex;
+  margin-top: 6px;
+}
+.ledger-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+}
+@media (min-width: 1050px) and (max-width: 1190px) {
+  .columns {
+    grid-template-columns: 30fr 37fr 33fr;
+  }
+  .panel {
+    padding: 16px;
+  }
+  .panelhead .small {
+    padding: 0 9px;
+  }
+}
+@media (max-width: 1049px) {
+  .columns {
+    grid-template-columns: 1fr 1.12fr;
+    grid-template-areas: 'weekly income' 'weekly expense';
+    grid-template-rows: auto 1fr;
+  }
+
+  .hero h2,
+  .tile h3 {
+    font-size: 14px;
+  }
+  #weeklyHero {
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'weekly' 'income' 'expense';
+    grid-template-rows: auto;
+  }
+  .week {
+    padding: 8px 0;
+  }
+  .hero {
+    --pose-size: clamp(54px, 17vw, 96px);
+    --summary-padding: 18px;
+    grid-template-columns: minmax(0, 1fr) var(--pose-size) clamp(24px, 9vw, 72px);
+    padding: var(--summary-padding);
+    gap: 16px 12px;
+  }
+  .hero-pattern {
+    display: block;
+    grid-area: 1 / 3;
+    align-self: start;
+    margin: calc(-1 * var(--summary-padding)) calc(-1 * var(--summary-padding)) -16px 0;
+    /* A arte ocupa x=145…240 no SVG. Finaliza na aresta (240,73) → (210,140). */
+    width: calc(100% + var(--summary-padding));
+    aspect-ratio: 95 / 140;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% * 73 / 140), calc(100% * 65 / 95) 100%, 0 100%);
+  }
+  .available {
+    text-align: left;
+    padding: 0;
+  }
+  #pose {
+    grid-area: 1/2;
+  }
+  .totals {
+    margin: 0;
+    grid-column: 1/-1;
+    border-top: 1px solid #a1ada55e;
+    padding-top: 14px;
+  }
+  .tile {
+    gap: 4px;
+    padding: 0 4px;
+  }
+  .tile:first-child {
+    border: 0;
+  }
+  .tile strong {
+    font-size: clamp(16px, 4.8vw, 22px);
+  }
+  .balance {
+    font-size: clamp(26px, 8vw, 36px);
+  }
+  .long-amount .balance {
+    font-size: clamp(20px, 6.5vw, 34px);
+  }
+  .long-amount .tile strong {
+    font-size: clamp(14px, 4vw, 22px);
+  }
+  .extra-long-amount #pose {
+    display: none;
+  }
+  .extra-long-amount .available {
+    grid-column: 1/3;
+  }
+  .extra-long-amount .balance {
+    font-size: clamp(19px, 6.4vw, 32px);
+  }
+  .extra-long-amount .totals {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .extra-long-amount .tile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border: 0;
+    padding: 0;
+  }
+}
+@media (max-width: 375px) {
+  .hero {
+    --summary-padding: 14px;
+  }
+  #weeklyHero {
+    font-size: 12px;
+  }
+  .value,
+  .group-total {
+    font-size: 14px;
+  }
+  .group-head {
+    gap: 6px;
+  }
+  .panelhead {
+    gap: 6px;
+  }
+  .panelhead h2 {
+    font-size: 18px;
+  }
+  .panelhead .small {
+    padding-inline: 9px;
+  }
+}

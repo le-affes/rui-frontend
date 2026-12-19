@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#F2F1ED" media="(prefers-color-scheme:light)" />
+  <meta name="theme-color" content="#202522" media="(prefers-color-scheme:dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
+  <link rel="icon" href="assets/Rui_pose_01.png" />
+  <link rel="preload" href="assets/fontes/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin />
+  <title>Rui · Planejamento financeiro</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/plan.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/access.css" />
+  <script type="module" src="js/app.js"></script>
+</head>
+
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+    <defs>
+      <filter id="bandana-turquesa" color-interpolation-filters="sRGB">
+        <!-- Na pose 11, só a bandana tem o canal verde bem acima do vermelho. -->
+        <feColorMatrix in="SourceGraphic" result="bandana" type="matrix" values="0 0 0 0 0
+                    0 0 0 0 0
+                    0 0 0 0 0
+                   -2 2 0 0 -0.1" />
+        <feFlood style="flood-color: var(--rui-turquesa)" />
+        <feComposite in2="bandana" operator="in" />
+        <feComposite in2="SourceGraphic" operator="atop" />
+      </filter>
+      <filter id="bola-turquesa" color-interpolation-filters="sRGB">
+        <!-- Isola a bola da pose 10. O verde da face central (195/255) define
+             a luminosidade de referência para manter o relevo das facetas. -->
+        <feColorMatrix in="SourceGraphic" result="bola" type="matrix" values="0 0 0 0 0
+                    0 0 0 0 0
+                    0 0 0 0 0
+                   -2.4 2.4 0 0 -0.12" />
+        <feColorMatrix in="SourceGraphic" result="luz" type="matrix" values="0 1 0 0 0
+                    0 1 0 0 0
+                    0 1 0 0 0
+                    0 0 0 0 1" />
+        <feFlood style="flood-color: var(--rui-turquesa)" />
+        <feComposite in2="luz" operator="arithmetic" k1="1.307692" />
+        <feComposite in2="bola" operator="in" />
+        <feComposite in2="SourceGraphic" operator="atop" />
+      </filter>
+    </defs>
+  </svg>
+  <header class="wrap head">
+    <h1>
+      <picture>
+        <source media="(prefers-color-scheme:dark)" srcset="assets/Rui_assinatura_escuro.png" />
+        <img src="assets/Rui_assinatura_claro.png" alt="Rui" />
+      </picture>
+    </h1>
+    <div class="profile-control">
+      <button id="settings" title="Perfil" class="quiet" data-icon="user--avatar"
+        aria-label="Perfil" aria-expanded="false" aria-controls="profileMenu">
+        <span>Perfil</span>
+      </button>
+      <div id="profileMenu" class="panel profile-menu" hidden>
+        <div class="profile-identity">
+          <strong id="accountName"></strong>
+          <p id="accountEmail" class="sub"></p>
+        </div>
+        <button type="button" id="openData" data-icon="data--base">Meus dados</button>
+        <button type="button" id="logout" data-icon="logout">Sair da sessão</button>
+      </div>
+    </div>
+    <section class="monthbar" aria-label="Mês de planejamento">
+      <div class="month-switch">
+        <button id="prev" class="icon" data-icon="chevron--left" aria-label="Mês anterior"></button>
+        <label class="monthlabel">
+          <span id="monthname" aria-live="polite"></span>
+          <input id="month" type="month" min="1900-01" max="9999-12" aria-label="Selecionar mês" />
+        </label>
+        <button id="next" class="icon" data-icon="chevron--right" aria-label="Próximo mês"></button>
+      </div>
+      <button id="today" title="Mês atual" class="quiet" data-icon="calendar" aria-label="Mês atual">
+        <span>Mês atual</span>
+      </button>
+    </section>
+  </header>
+  <main class="wrap">
+    <p id="storageError" role="alert" class="error"></p>
+    <button id="retryWrite" class="small" type="button" hidden>Confirmar operação pendente</button>
+    <div id="planPage" class="page">
+      <section class="hero" aria-label="Resumo do mês">
+        <div class="available">
+          <h2>Disponível para viver</h2>
+          <div id="balance" class="balance"></div>
+          <p id="weeklyHero"></p>
+        </div>
+        <div class="totals">
+          <article class="tile income">
+            <h3 data-icon="arrow--up">Entradas</h3>
+            <strong id="incomeTotal"></strong>
+          </article>
+          <article class="tile expense">
+            <h3 data-icon="arrow--down">Gastos fixos</h3>
+            <strong id="expenseTotal"></strong>
+          </article>
+        </div>
+        <img id="pose" alt="" width="136" height="128" />
+        <span class="hero-pattern" aria-hidden="true"></span>
+      </section>
+      <div class="columns">
+        <section class="panel weekly">
+          <div class="panelhead">
+            <div>
+              <h2>Orçamento semanal</h2>
+              <p id="periodLabel"></p>
+            </div>
+            <button id="periodEdit" class="small" data-icon="edit" aria-label="Editar período">
+              Editar
+            </button>
+          </div>
+          <div id="weeks"></div>
+          <p class="time-note" data-icon="time">Tempo decorrido em cada semana</p>
+        </section>
+        <section class="panel income">
+          <div class="panelhead">
+            <h2>Entradas</h2>
+            <button class="small" data-add="income" aria-label="Adicionar entrada" data-icon="add">
+              Adicionar
+            </button>
+          </div>
+          <div id="incomeList"></div>
+        </section>
+        <section class="panel expense">
+          <div class="panelhead">
+            <h2>Gastos fixos</h2>
+            <button class="small" data-add="expense" aria-label="Adicionar gasto fixo" data-icon="add">
+              Adicionar
+            </button>
+          </div>
+          <div id="expenseList"></div>
+        </section>
+      </div>
+    </div>
+    <div id="categoriesPage" class="page" hidden>
+      <div class="pagehead">
+        <div>
+          <h2>Categorias</h2>
+          <p>Organize seus lançamentos.</p>
+        </div>
+        <button id="newCategory" class="small" data-icon="add">Nova</button>
+      </div>
+      <div class="segmented" aria-label="Tipo de categoria">
+        <button data-category-kind="income" aria-pressed="false">Entradas</button>
+        <button data-category-kind="expense" aria-pressed="true">Gastos</button>
+      </div>
+      <section class="panel category-panel expense" id="categoryPanel">
+        <h2 id="categoryHeading">Categorias de gastos</h2>
+        <div id="categoryList"></div>
+      </section>
+      <p class="page-note">Excluir uma categoria não exclui nem reclassifica seus lançamentos.</p>
+    </div>
+    <div id="reportPage" class="page" hidden>
+      <div class="pagehead">
+        <div>
+          <h2>Análise de gastos</h2>
+          <p>Distribuição dos gastos planejados.</p>
+        </div>
+      </div>
+      <section class="panel filters">
+        <div class="segmented" aria-label="Período da análise">
+          <button data-report-mode="month" aria-pressed="true">Mês</button>
+          <button data-report-mode="range" aria-pressed="false">Intervalo</button>
+        </div>
+        <div class="report-dates">
+          <label>
+            <span id="reportFromLabel">Mês</span>
+            <span class="report-month-control">
+              <span id="reportFromDisplay" class="report-month-display" aria-hidden="true"></span>
+              <input type="month" min="1900-01" max="9999-12" id="reportFrom" aria-label="Mês inicial da análise"
+                required />
+            </span>
+          </label>
+          <label id="reportToLabel" hidden>
+            Até
+            <span class="report-month-control">
+              <span id="reportToDisplay" class="report-month-display" aria-hidden="true"></span>
+              <input type="month" max="9999-12" id="reportTo" aria-label="Mês final da análise" required />
+            </span>
+          </label>
+        </div>
+        <p id="reportError" class="error" role="alert"></p>
+      </section>
+      <div class="report-results" id="reportResults">
+        <section class="panel report-summary">
+          <div class="eyebrow">Total de gastos no período</div>
+          <div id="reportTotal" class="report-total"></div>
+          <p id="reportPeriod"></p>
+          <div id="reportChart"></div>
+        </section>
+        <section class="panel">
+          <h2>Gastos por categoria</h2>
+          <div id="reportList"></div>
+        </section>
+      </div>
+      <p class="page-note">Inclui gastos pagos, não pagos e categorias removidas do cadastro.</p>
+    </div>
+  </main>
+  <nav class="tabbar" aria-label="Navegação principal">
+    <div class="tab-inner">
+      <button data-page="plan" aria-current="page" data-icon="dashboard">Planejamento</button>
+      <button data-page="categories" data-icon="categories">Categorias</button>
+      <button data-page="report" data-icon="chart--donut">Análise</button>
+    </div>
+  </nav>
+  <main id="accessPage" hidden>
+    <div class="access-wrap">
+      <button type="button" id="accessBack" data-icon="chevron--left" hidden>Voltar ao início</button>
+      <div class="panel access-panel">
+        <div class="access-brand">
+          <img class="access-logo" src="assets/Rui_assinatura_escuro.png" alt="Rui" />
+          <p>Seu companheiro para <span>planejar as finanças.</span></p>
+          <img id="accessPose" alt="" />
+        </div>
+        <div class="access-content">
+          <section id="welcomeView" class="welcome-content" hidden aria-labelledby="welcomeTitle">
+            <h1 id="welcomeTitle" tabindex="-1">Saiba quanto você tem para viver.</h1>
+            <p class="welcome-intro">Organize suas entradas e gastos fixos. O Rui calcula o que sobra no mês e ajuda você a planejar as próximas semanas.</p>
+            <ul class="welcome-benefits">
+              <li data-icon="dashboard">Planejamento mês a mês</li>
+              <li data-icon="calendar">Orçamento semanal do disponível</li>
+              <li data-icon="chart--donut">Análise de gastos por categoria</li>
+            </ul>
+            <div class="welcome-actions">
+              <button type="button" id="welcomeSignup" class="small" data-access="cadastro" data-icon="user--follow">Criar conta</button>
+              <button type="button" id="welcomeLogin" class="quiet" data-access="login" data-icon="login">Entrar</button>
+            </div>
+            <p id="welcomeStatus" role="status"></p>
+            <p class="welcome-note">Desenvolvimento local. Use dados fictícios.</p>
+          </section>
+          <section id="authView" aria-labelledby="accessTitle" hidden>
+          <h1 id="accessTitle" tabindex="-1"></h1>
+          <p id="accessHint">Desenvolvimento local. Use apenas dados fictícios.</p>
+          <form id="accessForm" aria-labelledby="accessTitle" aria-describedby="accessHint"
+            autocomplete="off" novalidate>
+            <div class="access-field" hidden>
+              <label for="accessName">Nome</label>
+              <input id="accessName" type="text" required disabled placeholder="Seu nome" />
+            </div>
+            <div class="access-field">
+              <label for="accessEmail">E-mail</label>
+              <input id="accessEmail" type="email" required autocapitalize="none" spellcheck="false"
+                placeholder="voce@exemplo.com" />
+            </div>
+            <div class="access-field">
+              <label for="accessPassword">Senha</label>
+              <div class="password-field">
+                <input id="accessPassword" type="password" required autocapitalize="none" spellcheck="false" />
+                <button class="icon" type="button" data-icon="view" aria-label="Mostrar senha"
+                  aria-controls="accessPassword" aria-pressed="false"></button>
+              </div>
+            </div>
+            <div class="access-field" hidden>
+              <label for="accessConfirm">Confirmar senha</label>
+              <div class="password-field">
+                <input id="accessConfirm" type="password" required disabled autocapitalize="none" spellcheck="false" />
+                <button class="icon" type="button" data-icon="view" aria-label="Mostrar confirmação da senha"
+                  aria-controls="accessConfirm" aria-pressed="false"></button>
+              </div>
+            </div>
+            <p id="accessError" class="error" role="alert"></p>
+            <button id="accessSubmit" class="small" type="submit" data-icon="arrow--right"><span></span></button>
+            <p id="accessStatus" role="status"></p>
+          </form>
+          <p class="access-switch"><span></span> <a id="accessLink"></a></p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <dialog id="entryDialog" aria-labelledby="entryTitle">
+    <form class="panel" id="entryForm">
+      <div class="dialoghead">
+        <h2 id="entryTitle">Novo lançamento</h2>
+        <button type="button" class="icon close" data-close="entryDialog" aria-label="Fechar"
+          data-icon="close"></button>
+      </div>
+      <input type="hidden" id="entryId" />
+      <label>
+        Descrição
+        <input id="name" maxlength="100" required placeholder="Ex.: aluguel" />
+      </label>
+      <label>
+        Valor (R$)
+        <input id="amount" inputmode="decimal" required placeholder="0,00" />
+      </label>
+      <label class="half">
+        Tipo
+        <select id="kind">
+          <option value="income">Entrada</option>
+          <option value="expense">Gasto fixo</option>
+        </select>
+      </label>
+      <label class="half">
+        Categoria
+        <select id="entryCategory"></select>
+      </label>
+      <label>
+        Frequência
+        <select id="frequency">
+          <option value="once">Apenas um mês</option>
+          <option value="monthly">Mensal, recorrente</option>
+        </select>
+      </label>
+      <label id="startLabel">
+        Mês inicial
+        <span class="dialog-month-control">
+          <span id="startMonthDisplay" class="dialog-month-display" aria-hidden="true"></span>
+          <input type="month" id="startMonth" min="1900-01" max="9999-12" required />
+        </span>
+      </label>
+      <label id="endLabel" hidden>
+        Mês final (opcional)
+        <span class="dialog-month-control">
+          <span id="endMonthDisplay" class="dialog-month-display" aria-hidden="true"></span>
+          <input type="month" id="endMonth" min="1900-01" max="9999-12" />
+        </span>
+      </label>
+      <p id="entryError" class="error" role="alert"></p>
+      <button class="small" type="submit">Salvar</button>
+      <button type="button" id="deleteEntry" class="danger" hidden>Excluir lançamento</button>
+      <button type="button" id="deleteSeries" class="danger" hidden>Excluir de todos os meses</button>
+    </form>
+  </dialog>
+  <dialog id="categoryDialog" aria-labelledby="categoryTitle">
+    <form class="panel" id="categoryForm">
+      <div class="dialoghead">
+        <h2 id="categoryTitle">Nova categoria</h2>
+        <button type="button" class="icon close" data-close="categoryDialog" aria-label="Fechar"
+          data-icon="close"></button>
+      </div>
+      <p id="categoryType"></p>
+      <input type="hidden" id="categoryId" />
+      <label>
+        Nome
+        <input id="categoryName" maxlength="60" required placeholder="Ex.: Transporte" />
+      </label>
+      <div class="icon-label">Escolha um ícone</div>
+      <input type="search" id="iconSearch" aria-label="Buscar ícones" placeholder="Buscar ícones…" autocomplete="off" />
+      <div id="iconPicker" class="icon-picker" role="group" aria-label="Ícones de categoria"></div>
+      <p id="iconEmpty" hidden>Nenhum ícone encontrado.</p>
+      <p id="categoryError" class="error" role="alert"></p>
+      <button class="small" type="submit">Salvar categoria</button>
+    </form>
+  </dialog>
+  <dialog id="periodDialog" aria-label="Período do orçamento">
+    <form class="panel" id="periodForm">
+      <div class="dialoghead">
+        <h2>Período do orçamento</h2>
+        <button type="button" class="icon close" data-close="periodDialog" aria-label="Fechar"
+          data-icon="close"></button>
+      </div>
+      <p>
+        Escolha quando começa e termina o período. O saldo será dividido igualmente entre os blocos de
+        até sete dias.
+      </p>
+      <label>
+        Data inicial
+        <input type="date" id="from" required />
+      </label>
+      <label>
+        Data final
+        <input type="date" id="to" required />
+      </label>
+      <p id="periodError" class="error" role="alert"></p>
+      <button class="small" type="submit">Salvar período</button>
+      <button type="button" id="resetPeriod" class="small">Restaurar mês inteiro</button>
+    </form>
+  </dialog>
+  <dialog id="dataDialog" aria-label="Seus dados">
+    <div class="panel">
+      <div class="dialoghead">
+        <h2>Seus dados</h2>
+        <button class="icon close" data-close="dataDialog" aria-label="Fechar" data-icon="close"></button>
+      </div>
+      <p>Sessão fictícia de desenvolvimento. Os dados do servidor são perdidos ao reiniciá-lo.</p>
+      <button id="export" data-icon="download" class="primary">Exportar backup (JSON)</button>
+      <p id="dataError" class="error" role="alert"></p>
+    </div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+
+</html>

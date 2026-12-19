@@ -1,0 +1,47 @@
+/* Rui — tokens do Brand Kit Final. */
+@font-face {
+  font-family: 'Outfit';
+  src: url('../assets/fontes/Outfit-Variable.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --rui-grafite: #414743;
+  --rui-salvia: #a1ada5;
+  --rui-lavanda: #c4b0ea;
+  --rui-marfim: #f2f1ed;
+  --rui-chumbo: #202522;
+  --rui-rubi: #b84c64;
+  --rui-turquesa: #6baeaa;
+  --rui-font-ui: 'Outfit', sans-serif;
+  --rui-font-logo: 'Chakra Petch', sans-serif;
+  --rui-font-logo-weight: 500;
+  --rui-weight-regular: 400;
+  --rui-weight-medium: 500;
+  --rui-weight-semibold: 600;
+  --rui-size-saldo: 36px;
+  --rui-size-pagina: 24px;
+  --rui-size-secao: 20px;
+  --rui-size-subtitulo: 16px;
+  --rui-size-texto: 14px;
+  --rui-size-auxiliar: 12px;
+  --rui-line-height-title: 1.25;
+  --rui-line-height-body: 1.5;
+  --rui-icon-small: 16px;
+  --rui-icon-action: 20px;
+  --rui-icon-nav: 24px;
+  --rui-icon-bg: 32px;
+  --rui-icon-bg-radius: 6px;
+  --rui-touch-target: 44px;
+  --rui-logo-min-width: 120px;
+  --rui-logo-preferred-width: 160px;
+  --rui-symbol-min-height: 40px;
+  --rui-symbol-preferred-height: 64px;
+  --rui-wordmark-min-width: 64px;
+  --rui-wordmark-preferred-width: 96px;
+  --rui-positive: var(--rui-turquesa);
+  --rui-negative: var(--rui-rubi);
+  --rui-neutral: var(--rui-salvia);
+  --rui-selection: var(--rui-lavanda);
+}
